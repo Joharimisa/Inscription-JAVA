@@ -1,0 +1,9 @@
+target/
+*.war
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+tomcat-setenv.sh
