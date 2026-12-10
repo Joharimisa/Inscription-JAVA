@@ -1,5 +1,0 @@
-# Copier vers $CATALINA_HOME/bin/setenv.sh puis adapter avant de démarrer Tomcat.
-export INSC_TEMP_URL="jdbc:postgresql://localhost:5432/inscriptions_temp"
-export INSC_OFF_URL="jdbc:postgresql://localhost:5432/gestion_inscriptions"
-export INSC_DB_USER="postgres"
-export INSC_DB_PASS="postgres"
