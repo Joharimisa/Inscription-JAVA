@@ -27,8 +27,9 @@ Tu dois voir :
 origin/feature/inscription
 ```
 
-> Cette branche contient déjà `modele/Dossier.java` (fichier de P2). Il ne faut pas
-> l'écraser ni le supprimer.
+> Cette branche contient déjà `modele/Dossier.java` (fichier de P2). ⚠️ Cette
+> version ne compile pas (`final` sur des champs modifiés par les setters) : P2
+> doit la corriger, voir `GUIDE-PUSH-P2.md`. Ne pas la supprimer.
 
 ---
 
@@ -221,7 +222,8 @@ webapp/src/main/webapp/Admission.jsp
 - Ne pas pousser la refonte complète (`/home/mit/Téléchargements/INSCRIPTION/inscription`)
   en bloc.
 - Ne pas créer une deuxième branche `feature/inscription`.
-- Ne pas écraser `modele/Dossier.java` : il appartient à P2 et existe déjà.
+- Ne pas écraser `modele/Dossier.java` sans accord : il appartient à P2. ⚠️ La
+  version actuelle ne compile pas ; P2 doit la corriger (`GUIDE-PUSH-P2.md`).
 - Ne pas modifier seul `web.xml`, `pom.xml`, `sql/schema.sql`, `commun/`, `docs/CONTRAT.md`.
 - Ne jamais pousser directement sur `main`.
 - Ne pas résoudre seul un conflit sur un fichier partagé.

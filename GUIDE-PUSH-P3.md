@@ -8,6 +8,11 @@
 - Le dépôt officiel : `~/Téléchargements/INSCRIPTION/FullcriptionRange3`.
 - La refonte de référence : `~/Téléchargements/INSCRIPTION/inscription`.
 
+> **Blocage connu** : `modele/Dossier.java` (P2) présent sur
+> `feature/inscription` ne compile pas (`final` + setters). P2 doit le corriger.
+> Tant que ce n'est pas fait, aucune branche ne sera verte. Le socle P3
+> (SQL + modèles + interfaces DAO) compile dès que ce fichier est corrigé.
+
 ## 2. Créer ta branche
 
 ```bash
@@ -69,7 +74,7 @@ cp ~/Téléchargements/INSCRIPTION/inscription/sql/inscription_officiel.sql sql/
 ## 4. Fichiers que tu ne dois pas copier
 
 ```
-modele/Dossier.java          (P2, déjà présent)
+modele/Dossier.java          (P2 ; ⚠️ la version actuelle du dépôt ne compile pas, P2 doit la corriger)
 modele/Champ*.java           (P2)
 config/ConfigBd, Constantes, Messages (P1)
 config/ReglesMetier, Sql, Schema     (P2)

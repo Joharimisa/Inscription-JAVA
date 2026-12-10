@@ -5,8 +5,9 @@
 - La branche **`feature/inscription`** contient déjà l'architecture
   (dossiers `config/`, `util/`, `filtre/`, `listener/`, `servlet/`, `service/`,
   `dao/`, `dao/jdbc/`, `modele/`, `webapp/inscription/fragments/onglets/`).
-- `modele/Dossier.java` est **déjà présent** dans `feature/inscription` : ne pas
-  l'écraser.
+- `modele/Dossier.java` est **déjà présent** dans `feature/inscription`, mais la
+  version du dépôt **ne compile pas** (`final` sur `infosConfirmees`, `sansCin`,
+  `soumis` alors que les setters les modifient). P2 doit la corriger (voir §3).
 - Le dépôt officiel : `~/Téléchargements/INSCRIPTION/FullcriptionRange3`.
 - La refonte de référence : `~/Téléchargements/INSCRIPTION/inscription`.
 
@@ -33,8 +34,12 @@ cp "$SRC/config/ReglesMetier.java" \
 # util
 cp "$SRC/util/Validateurs.java" "$DST/util/"
 
-# modèles (NE PAS copier Dossier.java : déjà présent)
+# modèles
 cp "$SRC/modele/Champ.java" "$SRC/modele/ChampVue.java" "$DST/modele/"
+
+# Dossier.java : correctif minimal (le fichier du dépôt ne compile pas)
+sed -i 's/private final boolean infosConfirmees, sansCin, soumis;/private boolean infosConfirmees, sansCin, soumis;/' \
+  "$DST/modele/Dossier.java"
 
 # DAO + connexions
 cp "$SRC/dao/DossierDao.java" \
@@ -79,7 +84,7 @@ cp ~/Téléchargements/INSCRIPTION/inscription/tests/test_scenarios.py tests/
 ## 4. Fichiers que tu ne dois pas copier
 
 ```
-modele/Dossier.java          (déjà présent, c'est le tien : garder la version du dépôt)
+modele/Dossier.java          (c'est le tien : corriger la version du dépôt, voir §3)
 config/ConfigBd, Constantes, Messages (P1)
 util/Jetons, Flash           (P1)
 filtre/                      (P1)
@@ -119,6 +124,7 @@ git add webapp/src/main/java/mg/scolarite/inscription/config/ReglesMetier.java \
         webapp/src/main/java/mg/scolarite/inscription/config/Sql.java \
         webapp/src/main/java/mg/scolarite/inscription/config/Schema.java \
         webapp/src/main/java/mg/scolarite/inscription/util/Validateurs.java \
+        webapp/src/main/java/mg/scolarite/inscription/modele/Dossier.java \
         webapp/src/main/java/mg/scolarite/inscription/modele/Champ.java \
         webapp/src/main/java/mg/scolarite/inscription/modele/ChampVue.java \
         webapp/src/main/java/mg/scolarite/inscription/dao/DossierDao.java \

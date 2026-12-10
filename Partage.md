@@ -150,6 +150,10 @@ sql/inscription_temp.sql
 tests/test_scenarios.py                   (propriétaire ; chacun ajoute ses scénarios)
 ```
 
+> ⚠️ `modele/Dossier.java` existe déjà sur `feature/inscription` mais ne compile
+> pas (`final` sur des champs modifiés par les setters). P2 doit le corriger
+> (retirer `final` sur `infosConfirmees`, `sansCin`, `soumis`).
+
 **À créer (section banque)** — proposition minimale :
 
 ```
