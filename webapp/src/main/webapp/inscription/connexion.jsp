@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:url var="action" value="/connexion"/>
+<c:url var="action" value="/inscription/connexion"/>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Connexion – Inscription · Université d’Antananarivo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="<c:url value='/assets/inscription.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/inscription.css'/>">
 </head>
 <body>
 <jsp:include page="fragments/entete.jsp"/>

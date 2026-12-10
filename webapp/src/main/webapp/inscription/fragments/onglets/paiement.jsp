@@ -8,4 +8,4 @@
   <div class="row"><div><span class="m">Moyens de paiement acceptés</span><br><b>Caisse ou banque · MVola · Orange Money · Airtel Money</b></div></div>
   <div class="row"><div><span class="m">Statut</span><br><span class="bd neu">Vérifié par la scolarité</span></div></div>
 </div>
-<div class="sec"><a class="btn p" href="<c:url value='/espace'><c:param name='filiere' value='${cle}'/><c:param name='section' value='pieces'/></c:url>">Déposer ma quittance</a></div>
+<div class="sec"><a class="btn p" href="<c:url value='/inscription/espace'><c:param name='filiere' value='${cle}'/><c:param name='section' value='pieces'/></c:url>">Déposer ma quittance</a></div>

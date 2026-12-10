@@ -4,7 +4,7 @@
 <p class="m">PDF, JPG ou PNG, 5 Mo maximum par pièce. Une pièce déposée reste dans votre espace : vous pouvez en ajouter d’autres plus tard. Elle n’est valide qu’après contrôle par la scolarité.</p>
 <c:if test="${dossier.soumis}"><div class="note">Dossier soumis : les pièces ont été transmises avec votre inscription.</div></c:if>
 <c:if test="${not dossier.soumis}">
-<form method="post" action="<c:url value='/espace/pieces'/>" style="margin:.9rem 0">
+<form method="post" action="<c:url value='/inscription/espace/pieces'/>" style="margin:.9rem 0">
   <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
   <input type="hidden" name="filiere" value="<c:out value='${cle}'/>">
   <input type="hidden" name="action" value="sansCin">
@@ -21,7 +21,7 @@
         <c:when test="${p.depose}">
           <span class="bd ok">Déposée</span>
           <span class="m"><c:out value="${p.nomFichier}"/> · <c:out value="${p.tailleKo}"/> Ko · <c:out value="${p.dateDepot}"/></span>
-          <c:url var="telecharger" value="/espace/piece">
+          <c:url var="telecharger" value="/inscription/espace/piece">
             <c:param name="filiere" value="${cle}"/><c:param name="code" value="${p.code}"/>
           </c:url>
           <a href="${telecharger}" target="_blank" rel="noopener" style="margin-left:.4rem">Voir</a>
@@ -31,7 +31,7 @@
       </c:choose>
     </div>
     <c:if test="${not dossier.soumis}">
-      <form method="post" action="<c:url value='/espace/pieces'/>" enctype="multipart/form-data" style="flex:1 1 240px;max-width:340px">
+      <form method="post" action="<c:url value='/inscription/espace/pieces'/>" enctype="multipart/form-data" style="flex:1 1 240px;max-width:340px">
         <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
         <input type="hidden" name="filiere" value="<c:out value='${cle}'/>">
         <input type="hidden" name="action" value="upload">

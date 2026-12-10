@@ -1,9 +1,9 @@
-package mg.univ.inscription.dao;
+package mg.scolarite.inscription.dao;
 
 import java.sql.SQLException;
 import java.util.Map;
 
-import mg.univ.inscription.modele.PieceContenu;
+import mg.scolarite.inscription.modele.PieceContenu;
 
 public interface PieceDao {
     void deposer(String niveau, long dossierId, String code, String nomBrut, byte[] donnees) throws SQLException;

@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.filtre;
+package mg.scolarite.inscription.filtre;
 
 import java.io.IOException;
 

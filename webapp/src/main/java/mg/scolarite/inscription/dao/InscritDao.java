@@ -1,9 +1,9 @@
-package mg.univ.inscription.dao;
+package mg.scolarite.inscription.dao;
 
 import java.sql.SQLException;
 import java.util.Collection;
 
-import mg.univ.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Dossier;
 
 public interface InscritDao {
     String numeroExistant(String niveau, String numeroBacc) throws SQLException;

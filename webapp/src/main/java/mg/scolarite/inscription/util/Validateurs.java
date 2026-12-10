@@ -1,4 +1,4 @@
-package mg.univ.inscription.util;
+package mg.scolarite.inscription.util;
 
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -6,8 +6,8 @@ import java.sql.Types;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.modele.Champ;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.modele.Champ;
 
 public final class Validateurs {
     private Validateurs() {}

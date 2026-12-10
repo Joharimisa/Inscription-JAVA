@@ -1,4 +1,4 @@
-package mg.univ.inscription.dao;
+package mg.scolarite.inscription.dao;
 
 import java.sql.SQLException;
 

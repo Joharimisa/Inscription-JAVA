@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.servlet;
+package mg.scolarite.inscription.servlet;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -7,11 +7,11 @@ import java.sql.SQLException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.modele.Candidature;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.web.Services;
+import mg.scolarite.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.modele.Candidature;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.service.Services;
 
 public final class Contexte {
     private Contexte() {}

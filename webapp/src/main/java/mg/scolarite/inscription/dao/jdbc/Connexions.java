@@ -1,11 +1,18 @@
-package mg.univ.inscription.dao.jdbc;
+package mg.scolarite.inscription.dao.jdbc;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-import mg.univ.inscription.config.ConfigBd;
+import mg.scolarite.inscription.config.ConfigBd;
 
+/**
+ * Connexions JDBC vers la base unique {@code scolarite}.
+ *
+ * Les deux méthodes historiques ({@code temp()} et {@code officiel()}) sont
+ * conservées pour ne pas modifier les DAO, mais pointent désormais vers la
+ * même base.
+ */
 public final class Connexions {
     private Connexions() {}
 
@@ -18,10 +25,15 @@ public final class Connexions {
     }
 
     public static Connection temp() throws SQLException {
-        return DriverManager.getConnection(ConfigBd.URL_TEMP, ConfigBd.UTILISATEUR, ConfigBd.MOT_DE_PASSE);
+        return ouvrir();
     }
 
     public static Connection officiel() throws SQLException {
-        return DriverManager.getConnection(ConfigBd.URL_OFFICIEL, ConfigBd.UTILISATEUR, ConfigBd.MOT_DE_PASSE);
+        return ouvrir();
+    }
+
+    private static Connection ouvrir() throws SQLException {
+        return DriverManager.getConnection(
+                ConfigBd.URL, ConfigBd.UTILISATEUR, ConfigBd.MOT_DE_PASSE);
     }
 }

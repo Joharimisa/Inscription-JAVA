@@ -1,9 +1,9 @@
-package mg.univ.inscription.dao;
+package mg.scolarite.inscription.dao;
 
 import java.sql.SQLException;
 
-import mg.univ.inscription.modele.Candidature;
-import mg.univ.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Candidature;
+import mg.scolarite.inscription.modele.Dossier;
 
 public interface DossierDao {
     Long trouverId(String niveau, String numeroBacc, String mention, String parcours) throws SQLException;

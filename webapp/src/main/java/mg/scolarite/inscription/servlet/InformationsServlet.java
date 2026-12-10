@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.servlet;
+package mg.scolarite.inscription.servlet;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -10,13 +10,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.web.Flash;
-import mg.univ.inscription.web.Services;
+import mg.scolarite.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.util.Flash;
+import mg.scolarite.inscription.service.Services;
 
-@WebServlet("/espace/informations")
+@WebServlet("/inscription/espace/informations")
 public class InformationsServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 

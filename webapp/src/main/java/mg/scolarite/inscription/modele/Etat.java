@@ -1,4 +1,4 @@
-package mg.univ.inscription.modele;
+package mg.scolarite.inscription.modele;
 
 import java.util.ArrayList;
 import java.util.List;

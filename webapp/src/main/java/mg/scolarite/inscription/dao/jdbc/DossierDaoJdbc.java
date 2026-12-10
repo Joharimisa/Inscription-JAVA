@@ -1,4 +1,4 @@
-package mg.univ.inscription.dao.jdbc;
+package mg.scolarite.inscription.dao.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -6,13 +6,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.config.Sql;
-import mg.univ.inscription.dao.DossierDao;
-import mg.univ.inscription.modele.Candidature;
-import mg.univ.inscription.modele.Champ;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.util.Validateurs;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.config.Sql;
+import mg.scolarite.inscription.dao.DossierDao;
+import mg.scolarite.inscription.modele.Candidature;
+import mg.scolarite.inscription.modele.Champ;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.util.Validateurs;
 
 public class DossierDaoJdbc implements DossierDao {
     @Override

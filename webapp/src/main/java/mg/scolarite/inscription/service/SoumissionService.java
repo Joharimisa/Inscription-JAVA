@@ -1,8 +1,8 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 
-import mg.univ.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Dossier;
 
 public interface SoumissionService {
     String soumettre(Dossier dossier) throws SQLException;

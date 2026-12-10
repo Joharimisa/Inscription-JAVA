@@ -1,11 +1,11 @@
-package mg.univ.inscription.dao.jdbc;
+package mg.scolarite.inscription.dao.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-import mg.univ.inscription.config.Sql;
-import mg.univ.inscription.dao.CorrectionDao;
+import mg.scolarite.inscription.config.Sql;
+import mg.scolarite.inscription.dao.CorrectionDao;
 
 public class CorrectionDaoJdbc implements CorrectionDao {
     @Override

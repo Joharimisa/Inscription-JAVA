@@ -1,12 +1,12 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Set;
 
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.PieceContenu;
-import mg.univ.inscription.modele.PieceVue;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.PieceContenu;
+import mg.scolarite.inscription.modele.PieceVue;
 
 public interface PieceService {
     Set<String> piecesRequises(Dossier dossier);

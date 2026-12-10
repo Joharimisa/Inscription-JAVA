@@ -1,4 +1,4 @@
-package mg.univ.inscription.modele;
+package mg.scolarite.inscription.modele;
 
 public final class EntreeFiliere {
     private final String cle, libelle, numeroInscription;

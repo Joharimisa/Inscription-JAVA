@@ -1,10 +1,10 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 import java.util.List;
 
-import mg.univ.inscription.modele.ChampVue;
-import mg.univ.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.ChampVue;
+import mg.scolarite.inscription.modele.Dossier;
 
 public interface DossierService {
     List<ChampVue> vues(Dossier dossier);

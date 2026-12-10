@@ -1,17 +1,17 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.dao.CorrectionDao;
-import mg.univ.inscription.dao.DossierDao;
-import mg.univ.inscription.modele.Champ;
-import mg.univ.inscription.modele.ChampVue;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.util.Validateurs;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.dao.CorrectionDao;
+import mg.scolarite.inscription.dao.DossierDao;
+import mg.scolarite.inscription.modele.Champ;
+import mg.scolarite.inscription.modele.ChampVue;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.util.Validateurs;
 
 public class DossierServiceImpl implements DossierService {
     private final DossierDao dossierDao;

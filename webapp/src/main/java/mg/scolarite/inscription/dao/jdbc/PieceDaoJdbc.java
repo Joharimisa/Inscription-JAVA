@@ -1,4 +1,4 @@
-package mg.univ.inscription.dao.jdbc;
+package mg.scolarite.inscription.dao.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,11 +7,11 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.config.Sql;
-import mg.univ.inscription.dao.PieceDao;
-import mg.univ.inscription.modele.PieceContenu;
-import mg.univ.inscription.util.Validateurs;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.config.Sql;
+import mg.scolarite.inscription.dao.PieceDao;
+import mg.scolarite.inscription.modele.PieceContenu;
+import mg.scolarite.inscription.util.Validateurs;
 
 public class PieceDaoJdbc implements PieceDao {
     @Override

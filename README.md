@@ -1,5 +1,14 @@
 # Section « Inscription » — Faculté des Sciences, Université d'Antananarivo
 
+> **Architecture alignée sur le dépôt officiel** : package `mg.scolarite.inscription`,
+> URLs `/inscription/...`, JSP dans `webapp/src/main/webapp/inscription/`, base unique
+> `scolarite`. Pour établir l'architecture et pousser, suivre
+> **[GUIDE-ARCHITECTURE-PUSH.md](GUIDE-ARCHITECTURE-PUSH.md)**.
+>
+> Les sections historiques de ce README qui parlent de deux bases
+> (`inscriptions_temp` + `gestion_inscriptions`) et des chemins `mg.univ.inscription`
+> sont conservées pour mémoire ; elles ne décrivent plus l'arborescence actuelle.
+
 Application web de **suivi et de soumission des dossiers d'inscription administrative**
 (Licence 1 et Master 1). Elle permet à un candidat préinscrit de choisir sa filière,
 de vérifier ses informations, de déposer ses pièces justificatives et de soumettre

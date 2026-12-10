@@ -1,8 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:url var="uInfos" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
-<c:url var="uPieces" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
-<c:url var="uPaiement" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="paiement"/></c:url>
+<c:url var="uInfos" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
+<c:url var="uPieces" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
+<c:url var="uPaiement" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="paiement"/></c:url>
 <h2>Suivi de mon dossier</h2>
 <p class="m">Filière : <c:out value="${dossier.mention}"/> · <c:out value="${dossier.parcours}"/></p>
 <c:if test="${dossier.soumis}">
@@ -32,7 +32,7 @@
   <c:choose>
     <c:when test="${etat.complet}">
       <p>Votre dossier est complet. Après la soumission, vous ne pourrez plus le modifier.</p>
-      <form method="post" action="<c:url value='/espace/soumission'/>">
+      <form method="post" action="<c:url value='/inscription/espace/soumission'/>">
         <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
         <input type="hidden" name="filiere" value="<c:out value='${cle}'/>">
         <div class="bar"><input type="checkbox" id="cert" name="certifie" required>

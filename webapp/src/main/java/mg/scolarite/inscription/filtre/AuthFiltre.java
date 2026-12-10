@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.filtre;
+package mg.scolarite.inscription.filtre;
 
 import java.io.IOException;
 
@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Constantes;
 
 public class AuthFiltre implements Filter {
     @Override

@@ -1,11 +1,11 @@
-package mg.univ.inscription.web;
+package mg.scolarite.inscription.service;
 
-import mg.univ.inscription.service.CompletudeService;
-import mg.univ.inscription.service.DossierService;
-import mg.univ.inscription.service.FiliereService;
-import mg.univ.inscription.service.PieceService;
-import mg.univ.inscription.service.SoumissionService;
-import mg.univ.inscription.dao.EspaceDao;
+import mg.scolarite.inscription.service.CompletudeService;
+import mg.scolarite.inscription.service.DossierService;
+import mg.scolarite.inscription.service.FiliereService;
+import mg.scolarite.inscription.service.PieceService;
+import mg.scolarite.inscription.service.SoumissionService;
+import mg.scolarite.inscription.dao.EspaceDao;
 
 public final class Services {
     private Services() {}

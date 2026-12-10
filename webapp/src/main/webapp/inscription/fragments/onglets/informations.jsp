@@ -21,7 +21,7 @@
     <c:if test="${ch.modifiable and not dossier.soumis}">
       <details>
         <summary>${ch.vide ? 'Renseigner' : 'Corriger'}</summary>
-        <form method="post" action="<c:url value='/espace/informations'/>">
+        <form method="post" action="<c:url value='/inscription/espace/informations'/>">
           <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
           <input type="hidden" name="filiere" value="<c:out value='${cle}'/>">
           <input type="hidden" name="action" value="corriger">
@@ -52,7 +52,7 @@
     <c:when test="${dossier.infosConfirmees}"><span class="bd ok">Informations confirmées</span></c:when>
     <c:when test="${not etat.infosCompletes}"><p>Complétez les champs en rouge avant de confirmer.</p><button class="p" disabled>Je confirme ces informations</button></c:when>
     <c:otherwise>
-      <form method="post" action="<c:url value='/espace/informations'/>">
+      <form method="post" action="<c:url value='/inscription/espace/informations'/>">
         <input type="hidden" name="csrf" value="<c:out value='${csrf}'/>">
         <input type="hidden" name="filiere" value="<c:out value='${cle}'/>">
         <input type="hidden" name="action" value="confirmer">

@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.servlet;
+package mg.scolarite.inscription.servlet;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,14 +13,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
-import mg.univ.inscription.config.Constantes;
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.web.Flash;
-import mg.univ.inscription.web.Services;
+import mg.scolarite.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.util.Flash;
+import mg.scolarite.inscription.service.Services;
 
-@WebServlet("/espace/pieces")
+@WebServlet("/inscription/espace/pieces")
 @MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = ReglesMetier.TAILLE_MAX,
                  maxRequestSize = 6L * 1024 * 1024)
 public class PiecesServlet extends HttpServlet {

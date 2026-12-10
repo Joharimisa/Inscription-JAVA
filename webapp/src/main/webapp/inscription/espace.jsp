@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon inscription – Faculté des Sciences, Université d’Antananarivo</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="<c:url value='/assets/inscription.css'/>">
+<link rel="stylesheet" href="<c:url value='/css/inscription.css'/>">
 </head>
 <body>
 <jsp:include page="fragments/entete.jsp"/>
@@ -30,10 +30,10 @@
         <p class="m">Les filières non admises ne sont visibles qu’à votre première connexion.</p>
       </c:when>
       <c:otherwise>
-        <c:url var="uSuivi" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="suivi"/></c:url>
-        <c:url var="uInfos" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
-        <c:url var="uPaiement" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="paiement"/></c:url>
-        <c:url var="uPieces" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
+        <c:url var="uSuivi" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="suivi"/></c:url>
+        <c:url var="uInfos" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
+        <c:url var="uPaiement" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="paiement"/></c:url>
+        <c:url var="uPieces" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
         <nav class="tabs" aria-label="Sections">
           <a href="${uSuivi}" aria-current="${section == 'suivi' ? 'page' : 'false'}">Suivi</a>
           <a href="${uInfos}" aria-current="${section == 'informations' ? 'page' : 'false'}">Informations</a>

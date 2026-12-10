@@ -1,4 +1,4 @@
-package mg.univ.inscription.config;
+package mg.scolarite.inscription.config;
 
 public final class Constantes {
     private Constantes() {}
@@ -50,9 +50,9 @@ public final class Constantes {
     public static final String SECTION_PAIEMENT = "paiement";
     public static final String SECTION_PIECES = "pieces";
 
-    public static final String URL_CONNEXION = "/connexion";
-    public static final String URL_ESPACE = "/espace";
-    public static final String URL_DECONNEXION = "/deconnexion";
-    public static final String JSP_CONNEXION = "/WEB-INF/jsp/connexion.jsp";
-    public static final String JSP_ESPACE = "/WEB-INF/jsp/espace.jsp";
+    public static final String URL_CONNEXION = "/inscription/connexion";
+    public static final String URL_ESPACE = "/inscription/espace";
+    public static final String URL_DECONNEXION = "/inscription/deconnexion";
+    public static final String JSP_CONNEXION = "/inscription/connexion.jsp";
+    public static final String JSP_ESPACE = "/inscription/espace.jsp";
 }

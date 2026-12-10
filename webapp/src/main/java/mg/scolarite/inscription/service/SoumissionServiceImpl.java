@@ -1,13 +1,13 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.dao.DossierDao;
-import mg.univ.inscription.dao.InscritDao;
-import mg.univ.inscription.dao.PieceDao;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.Etat;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.dao.DossierDao;
+import mg.scolarite.inscription.dao.InscritDao;
+import mg.scolarite.inscription.dao.PieceDao;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Etat;
 
 public class SoumissionServiceImpl implements SoumissionService {
     private final PieceService pieceService;

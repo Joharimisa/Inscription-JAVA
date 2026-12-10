@@ -1,14 +1,14 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import mg.univ.inscription.dao.AdmisDao;
-import mg.univ.inscription.dao.DossierDao;
-import mg.univ.inscription.modele.Candidature;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.EntreeFiliere;
+import mg.scolarite.inscription.dao.AdmisDao;
+import mg.scolarite.inscription.dao.DossierDao;
+import mg.scolarite.inscription.modele.Candidature;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.EntreeFiliere;
 
 public class FiliereServiceImpl implements FiliereService {
     private final AdmisDao admisDao;

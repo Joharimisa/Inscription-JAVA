@@ -3,7 +3,7 @@
 <div class="barre-filieres">
   <div class="titre">Mes filières</div>
   <c:forEach var="e" items="${entrees}">
-    <c:url var="u" value="/espace"><c:param name="filiere" value="${e.cle}"/><c:param name="section" value="${section == null ? 'suivi' : section}"/></c:url>
+    <c:url var="u" value="/inscription/espace"><c:param name="filiere" value="${e.cle}"/><c:param name="section" value="${section == null ? 'suivi' : section}"/></c:url>
     <c:choose>
       <c:when test="${not e.admise}">
         <span class="filiere neu"><c:out value="${e.libelle}"/><br><span class="bd neu">Non admis(e)</span></span>

@@ -1,10 +1,10 @@
-package mg.univ.inscription.config;
+package mg.scolarite.inscription.config;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import mg.univ.inscription.modele.Champ;
+import mg.scolarite.inscription.modele.Champ;
 
 public final class Sql {
     private Sql() {}

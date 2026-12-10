@@ -1,9 +1,9 @@
-package mg.univ.inscription.web;
+package mg.scolarite.inscription.util;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Constantes;
 
 public final class Flash {
     private Flash() {}

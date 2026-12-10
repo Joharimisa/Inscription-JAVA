@@ -1,4 +1,4 @@
-package mg.univ.inscription.modele;
+package mg.scolarite.inscription.modele;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

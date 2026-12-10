@@ -1,10 +1,10 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.util.List;
 
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.Etat;
-import mg.univ.inscription.modele.PieceVue;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Etat;
+import mg.scolarite.inscription.modele.PieceVue;
 
 public interface CompletudeService 
 {

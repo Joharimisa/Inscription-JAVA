@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.servlet;
+package mg.scolarite.inscription.servlet;
 
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -14,18 +14,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.modele.Candidature;
-import mg.univ.inscription.modele.ChampVue;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.EntreeFiliere;
-import mg.univ.inscription.modele.Etat;
-import mg.univ.inscription.modele.PieceVue;
-import mg.univ.inscription.web.Flash;
-import mg.univ.inscription.web.Services;
+import mg.scolarite.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.modele.Candidature;
+import mg.scolarite.inscription.modele.ChampVue;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.EntreeFiliere;
+import mg.scolarite.inscription.modele.Etat;
+import mg.scolarite.inscription.modele.PieceVue;
+import mg.scolarite.inscription.util.Flash;
+import mg.scolarite.inscription.service.Services;
 
-@WebServlet("/espace")
+@WebServlet("/inscription/espace")
 public class EspaceServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final Set<String> SECTIONS = Set.of(

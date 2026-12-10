@@ -1,4 +1,4 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -10,14 +10,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.dao.PieceDao;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.PieceContenu;
-import mg.univ.inscription.modele.PieceDef;
-import mg.univ.inscription.modele.PieceVue;
-import mg.univ.inscription.util.Validateurs;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.dao.PieceDao;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.PieceContenu;
+import mg.scolarite.inscription.modele.PieceDef;
+import mg.scolarite.inscription.modele.PieceVue;
+import mg.scolarite.inscription.util.Validateurs;
 
 public class PieceServiceImpl implements PieceService {
     private final PieceDao pieceDao;

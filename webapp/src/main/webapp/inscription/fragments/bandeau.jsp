@@ -1,8 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:url var="bInfos" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
-<c:url var="bPieces" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
-<c:url var="bSuivi" value="/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="suivi"/></c:url>
+<c:url var="bInfos" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="informations"/></c:url>
+<c:url var="bPieces" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="pieces"/></c:url>
+<c:url var="bSuivi" value="/inscription/espace"><c:param name="filiere" value="${cle}"/><c:param name="section" value="suivi"/></c:url>
 <p class="k">Baccalauréat <c:out value="${dossier.numeroBacc}"/> · <c:out value="${dossier.niveau}"/> · <c:out value="${dossier.mention}"/> · <c:out value="${dossier.parcours}"/></p>
 <h1><c:out value="${dossier.valeurs['nom']}"/> <c:out value="${dossier.valeurs['prenom']}"/></h1>
 <c:choose>

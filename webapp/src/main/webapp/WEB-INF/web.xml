@@ -4,40 +4,52 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
 
-  <request-character-encoding>UTF-8</request-character-encoding>
-  <response-character-encoding>UTF-8</response-character-encoding>
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
 
-  <filter>
-    <filter-name>encodage</filter-name>
-    <filter-class>mg.univ.inscription.web.filtre.EncodageFiltre</filter-class>
-  </filter>
-  <filter>
-    <filter-name>auth</filter-name>
-    <filter-class>mg.univ.inscription.web.filtre.AuthFiltre</filter-class>
-  </filter>
-  <filter>
-    <filter-name>csrf</filter-name>
-    <filter-class>mg.univ.inscription.web.filtre.CsrfFiltre</filter-class>
-  </filter>
-  <filter>
-    <filter-name>entetes</filter-name>
-    <filter-class>mg.univ.inscription.web.filtre.EnTetesSecuriteFiltre</filter-class>
-  </filter>
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
 
-  <filter-mapping>
-    <filter-name>encodage</filter-name>
-    <url-pattern>/*</url-pattern>
-  </filter-mapping>
-  <filter-mapping>
-    <filter-name>auth</filter-name>
-    <url-pattern>/espace/*</url-pattern>
-  </filter-mapping>
-  <filter-mapping>
-    <filter-name>csrf</filter-name>
-    <url-pattern>/*</url-pattern>
-  </filter-mapping>
-  <filter-mapping>
-    <filter-name>entetes</filter-name>
-    <url-pattern>/*</url-pattern>
-  </filter-mapping>
+    <welcome-file-list>
+        <welcome-file>Admission.jsp</welcome-file>
+    </welcome-file-list>
+
+    <filter>
+        <filter-name>encodage</filter-name>
+        <filter-class>mg.scolarite.inscription.filtre.EncodageFiltre</filter-class>
+    </filter>
+    <filter>
+        <filter-name>auth</filter-name>
+        <filter-class>mg.scolarite.inscription.filtre.AuthFiltre</filter-class>
+    </filter>
+    <filter>
+        <filter-name>csrf</filter-name>
+        <filter-class>mg.scolarite.inscription.filtre.CsrfFiltre</filter-class>
+    </filter>
+    <filter>
+        <filter-name>entetes</filter-name>
+        <filter-class>mg.scolarite.inscription.filtre.EnTetesSecuriteFiltre</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>encodage</filter-name>
+        <url-pattern>/inscription/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>auth</filter-name>
+        <url-pattern>/inscription/espace/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>csrf</filter-name>
+        <url-pattern>/inscription/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>entetes</filter-name>
+        <url-pattern>/inscription/*</url-pattern>
+    </filter-mapping>
+
 </web-app>

@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.servlet;
+package mg.scolarite.inscription.servlet;
 
 import java.io.IOException;
 
@@ -8,9 +8,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import mg.univ.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Constantes;
 
-@WebServlet("/deconnexion")
+@WebServlet("/inscription/deconnexion")
 public class DeconnexionServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 

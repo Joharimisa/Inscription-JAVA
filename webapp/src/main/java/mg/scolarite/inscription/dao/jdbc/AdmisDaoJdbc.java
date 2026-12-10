@@ -1,4 +1,4 @@
-package mg.univ.inscription.dao.jdbc;
+package mg.scolarite.inscription.dao.jdbc;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,9 +7,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import mg.univ.inscription.config.Sql;
-import mg.univ.inscription.dao.AdmisDao;
-import mg.univ.inscription.modele.Candidature;
+import mg.scolarite.inscription.config.Sql;
+import mg.scolarite.inscription.dao.AdmisDao;
+import mg.scolarite.inscription.modele.Candidature;
 
 public class AdmisDaoJdbc implements AdmisDao {
     @Override

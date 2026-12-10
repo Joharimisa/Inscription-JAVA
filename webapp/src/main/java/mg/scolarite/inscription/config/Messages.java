@@ -1,4 +1,4 @@
-package mg.univ.inscription.config;
+package mg.scolarite.inscription.config;
 
 public final class Messages {
     private Messages() {}

@@ -1,5 +1,14 @@
 # Répartition du travail — Section « Inscription » (3 personnes)
 
+> **Mise à jour architecture.** Base unique `scolarite`. Packages directs :
+> `config/`, `util/`, `filtre/`, `listener/`, `servlet/`, `service/`,
+> `dao/`, `dao/jdbc/`, `modele/`. `Flash` est dans `util/`, `Services` dans
+> `service/`. SQL découpé en `inscription_source.sql` (P1),
+> `inscription_temp.sql` (P2), `inscription_officiel.sql` (P3) et
+> `inscription_donnees_test.sql` (P1). Guides détaillés :
+> **`GUIDE-PUSH-P1.md`**, **`GUIDE-PUSH-P2.md`**, **`GUIDE-PUSH-P3.md`**.
+> En cas de doute, les guides font foi.
+
 Ce document décrit le partage **équitable par fonctionnalité** du projet, mis à jour
 selon la répartition décidée par l'équipe :
 
@@ -24,7 +33,7 @@ selon la répartition décidée par l'équipe :
 | **BDD** | Source/préinscrits + état de connexion | Tables de travail (temp) | Tables officielles (inscrits) |
 | **Fichiers Java** | config/socle, filtres, connexion, filières, AdmisDao | dossier, corrections, informations, Schema/Sql, banque | pièces, complétude, suivi, soumission, InscritDao |
 | **JSP** | connexion, espace, layout, barre des filières | onglets informations + paiement | onglets suivi + pièces |
-| **SQL / infra** | `sql/01` (source), `sql/03`, `web.xml`, `pom.xml`, `run.sh` | `sql/01` (partie temp, contribution), `Schema`, `Sql` | `sql/02` (officiel), déploiement |
+| **SQL / infra** | `sql/01` (source), `sql/03`, `web.xml`, `webapp/pom.xml`, `run.sh` | `sql/01` (partie temp, contribution), `Schema`, `Sql` | `sql/02` (officiel), déploiement |
 | **Charge indicative*** | ~1 260 lignes (36 %) | ~1 125 lignes (32 %) | ~1 130 lignes (32 %) |
 
 \* Voir le détail et le calcul au §7. La marge entre les trois colonnes reste faible
@@ -78,24 +87,24 @@ puis afficher les données de préinscription et les filières auxquelles il est
 ```
 config/ConfigBd.java, config/Constantes.java, config/Messages.java
 util/Jetons.java
-web/Flash.java, web/Services.java
-web/listener/InitialisationListener.java
-web/filtre/EncodageFiltre.java, AuthFiltre.java, CsrfFiltre.java, EnTetesSecuriteFiltre.java
-web/servlet/ConnexionServlet.java, DeconnexionServlet.java, EspaceServlet.java, Contexte.java
+util/Flash.java, service/Services.java
+listener/InitialisationListener.java
+filtre/EncodageFiltre.java, AuthFiltre.java, CsrfFiltre.java, EnTetesSecuriteFiltre.java
+servlet/ConnexionServlet.java, DeconnexionServlet.java, EspaceServlet.java, Contexte.java
 service/FiliereService.java, FiliereServiceImpl.java
 dao/AdmisDao.java, dao/jdbc/AdmisDaoJdbc.java
 modele/Candidature.java, EntreeFiliere.java
-src/main/webapp/WEB-INF/jsp/connexion.jsp
-src/main/webapp/WEB-INF/jsp/espace.jsp
-src/main/webapp/WEB-INF/jsp/fragments/entete.jsp
-src/main/webapp/WEB-INF/jsp/fragments/bandeau.jsp
-src/main/webapp/WEB-INF/jsp/fragments/messages.jsp
-src/main/webapp/WEB-INF/jsp/fragments/barre-filieres.jsp
-src/main/webapp/assets/inscription.css
-src/main/webapp/WEB-INF/web.xml
+webapp/src/main/webapp/inscription/connexion.jsp
+webapp/src/main/webapp/inscription/espace.jsp
+webapp/src/main/webapp/inscription/fragments/entete.jsp
+webapp/src/main/webapp/inscription/fragments/bandeau.jsp
+webapp/src/main/webapp/inscription/fragments/messages.jsp
+webapp/src/main/webapp/inscription/fragments/barre-filieres.jsp
+webapp/src/main/webapp/css/inscription.css
+webapp/src/main/webapp/WEB-INF/web.xml
 pom.xml, .gitignore, tomcat-setenv.sh.example, run.sh
-sql/01_base_temporaire.sql   (tables source ; la partie temp est co-écrite par P2)
-sql/03_donnees_test.sql
+sql/inscription_source.sql
+sql/inscription_donnees_test.sql
 README.md                    (propriétaire ; tous contribuent par PR)
 Partage.md                   (mis à jour à chaque réunion)
 ```
@@ -134,10 +143,10 @@ dao/CorrectionDao.java, dao/jdbc/CorrectionDaoJdbc.java
 dao/EspaceDao.java,    dao/jdbc/EspaceDaoJdbc.java
 dao/jdbc/Connexions.java
 service/DossierService.java, DossierServiceImpl.java
-web/servlet/InformationsServlet.java
-src/main/webapp/WEB-INF/jsp/fragments/onglets/informations.jsp
-src/main/webapp/WEB-INF/jsp/fragments/onglets/paiement.jsp
-sql/01_base_temporaire.sql                (partie tables temp — contribution)
+servlet/InformationsServlet.java
+webapp/src/main/webapp/inscription/fragments/onglets/informations.jsp
+webapp/src/main/webapp/inscription/fragments/onglets/paiement.jsp
+sql/inscription_temp.sql
 tests/test_scenarios.py                   (propriétaire ; chacun ajoute ses scénarios)
 ```
 
@@ -147,8 +156,8 @@ tests/test_scenarios.py                   (propriétaire ; chacun ajoute ses sc�
 modele/ReferenceBancaire.java
 dao/ReferenceBancaireDao.java, dao/jdbc/ReferenceBancaireDaoJdbc.java
 service/ReferenceBancaireService.java, ReferenceBancaireServiceImpl.java
-web/servlet/ReferenceBancaireServlet.java
-src/main/webapp/WEB-INF/jsp/fragments/onglets/reference-bancaire.jsp   (remplace paiement.jsp)
+servlet/ReferenceBancaireServlet.java
+webapp/src/main/webapp/inscription/fragments/onglets/reference-bancaire.jsp   (remplace paiement.jsp)
 sql/04_reference_bancaire.sql   (table temp_references_bancaires)
 ```
 
@@ -183,10 +192,10 @@ dao/InscritDao.java,  dao/jdbc/InscritDaoJdbc.java
 service/CompletudeService.java, CompletudeServiceImpl.java
 service/PieceService.java,      PieceServiceImpl.java
 service/SoumissionService.java, SoumissionServiceImpl.java
-web/servlet/PiecesServlet.java, PieceFichierServlet.java, SoumissionServlet.java
-src/main/webapp/WEB-INF/jsp/fragments/onglets/suivi.jsp
-src/main/webapp/WEB-INF/jsp/fragments/onglets/pieces.jsp
-sql/02_base_officielle.sql
+servlet/PiecesServlet.java, PieceFichierServlet.java, SoumissionServlet.java
+webapp/src/main/webapp/inscription/fragments/onglets/suivi.jsp
+webapp/src/main/webapp/inscription/fragments/onglets/pieces.jsp
+sql/inscription_officiel.sql
 ```
 
 **Notes**
@@ -194,7 +203,7 @@ sql/02_base_officielle.sql
 - P3 écrit dans `temp_pieces` (DDL appartient à P2) et copie vers `pieces_inscrits`.
 - Le DDL officiel (`Schema.ddlOfficiel()` et `sql/02`) relève de P3 ; P2 reste
   propriétaire du fichier `Schema.java`, P3 y ajoute ses instructions par PR (voir §8).
-- La partie « déploiement / finition » (`run.sh`, `pom.xml`) est rattachée à P3 pour
+- La partie « déploiement / finition » (`run.sh`, `webapp/pom.xml`) est rattachée à P3 pour
   équilibrer la charge, même si elle concerne tout le monde.
 
 ---
@@ -210,12 +219,12 @@ sql/02_base_officielle.sql
 | `config/Sql.java` | **P2** | requêtes par module ; à découper (voir §8) |
 | `config/Schema.java` | **P2** | `ddlTemp()` ; `ddlOfficiel()` co-signé par P3 |
 | `dao/jdbc/Connexions.java` | **P2** | connexions temp + officiel, lecture seule pour P3 |
-| `web/Services.java` | **P1** | câblage ; P2/P3 fournissent leurs services |
-| `web/listener/InitialisationListener.java` | **P1** | câblage ; PR pour nouveaux services |
-| `web/servlet/EspaceServlet.java` | **P1** | intégration des 3 périmètres, PR obligatoires |
-| `web/servlet/Contexte.java` | **P1** | helper partagé, lecture seule pour P2/P3 |
-| `src/main/webapp/WEB-INF/web.xml` | **P1** | ordre des filtres, encodage |
-| `pom.xml` | **P3** | dépendances et build |
+| `service/Services.java` | **P1** | câblage ; P2/P3 fournissent leurs services |
+| `listener/InitialisationListener.java` | **P1** | câblage ; PR pour nouveaux services |
+| `servlet/EspaceServlet.java` | **P1** | intégration des 3 périmètres, PR obligatoires |
+| `servlet/Contexte.java` | **P1** | helper partagé, lecture seule pour P2/P3 |
+| `webapp/src/main/webapp/WEB-INF/web.xml` | **P1** | ordre des filtres, encodage |
+| `webapp/pom.xml` | **P3** | dépendances et build |
 | `run.sh` | **P3** | compilation, initialisation BDD, déploiement Tomcat |
 | `README.md` | **P1** | tous contribuent par PR |
 | `Partage.md` | **P1** | mis à jour à chaque réunion |
@@ -234,14 +243,14 @@ Les documents (`README.md`, `Partage.md`) ne sont pas comptés.
 | JSP / CSS / web.xml | pages et fragments | 259 | 75 | 95 |
 | SQL | scripts d'initialisation | 207 | — | 97 |
 | Tests | `tests/test_scenarios.py` | — | 237 | — |
-| Build / déploiement | `pom.xml`, `run.sh`, exemples | — | — | 291 |
+| Build / déploiement | `webapp/pom.xml`, `run.sh`, exemples | — | — | 291 |
 | **Total** | | **1 263** | **1 125** | **1 129** |
 | **Part** | | **≈ 36 %** | **≈ 32 %** | **≈ 32 %** |
 
 **Lecture** : l'écart maximal est d'environ **12 %**, ce qui reste raisonnable. Si le
 groupe souhaite resserrer davantage, on peut :
 
-1. déplacer une partie de `sql/01_base_temporaire.sql` (partie temp) du décompte de P1
+1. répartir `sql/inscription_source.sql` (P1) et `sql/inscription_temp.sql` (P2) dans le décompte
    vers P2 ;
 2. répartir `tests/test_scenarios.py` en trois fichiers (`test_p1…`, `test_p2…`,
    `test_p3…`) ;

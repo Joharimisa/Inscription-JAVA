@@ -13,12 +13,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-RACINE = os.getenv("INSC_TEST_URL", "http://127.0.0.1:8080/inscription")
+RACINE = os.getenv("INSC_TEST_URL", "http://127.0.0.1:8080/scolarite/inscription")
 CONNEXION = RACINE + "/connexion"
 ESPACE = RACINE + "/espace"
 PSQL = ["psql", "-U", os.getenv("PGUSER", "postgres"),
         "-h", os.getenv("PGHOST", "127.0.0.1"),
-        "-p", os.getenv("PGPORT", "55432"), "-At"]
+        "-p", os.getenv("PGPORT", "5432"), "-At"]
 reussis = []
 echoues = []
 
@@ -91,8 +91,8 @@ class Client:
 
 
 def nettoyer():
-    sql("inscriptions_temp", "TRUNCATE temp_l1, temp_m1, temp_pieces, temp_corrections, espace_etudiant RESTART IDENTITY CASCADE")
-    sql("gestion_inscriptions", "TRUNCATE pieces_inscrits, inscrits_l1, inscrits_m1 RESTART IDENTITY CASCADE")
+    sql("scolarite", "TRUNCATE temp_l1, temp_m1, temp_pieces, temp_corrections, espace_etudiant RESTART IDENTITY CASCADE")
+    sql("scolarite", "TRUNCATE pieces_inscrits, inscrits_l1, inscrits_m1 RESTART IDENTITY CASCADE")
 
 
 def main():
@@ -160,9 +160,9 @@ def main():
     verifier("acte déposé mais facultatif", not c.obligatoire(html, "Acte de naissance"))
     html = c.post(ESPACE + "/soumission", {"filiere": cle_info, "certifie": "on"})
     verifier("numéro d’inscription affiché", "UAO0001-2027L1" in html)
-    ligne = sql("gestion_inscriptions", "SELECT mention, parcours FROM inscrits_l1 WHERE numero_bacc='TEST-L1-001'")
+    ligne = sql("scolarite", "SELECT mention, parcours FROM inscrits_l1 WHERE numero_bacc='TEST-L1-001'")
     verifier("bonne filière en base officielle", ligne == "Informatique|Informatique générale", ligne)
-    codes = sql("gestion_inscriptions", "SELECT string_agg(code_piece, ',' ORDER BY code_piece) FROM pieces_inscrits WHERE numero_inscription='UAO0001-2027L1'")
+    codes = sql("scolarite", "SELECT string_agg(code_piece, ',' ORDER BY code_piece) FROM pieces_inscrits WHERE numero_inscription='UAO0001-2027L1'")
     verifier("pièce inutile non copiée", codes == "BACCALAUREAT,CIN,PHOTOS,QUITTANCE", codes)
     code_autre = next(k for k in clefs if k.startswith("Physique"))
     html = c.espace(code_autre, "suivi")
@@ -190,7 +190,7 @@ def main():
             "champ": "telephone", "valeur": "034 00 000 02", "motif": "numéro exact"})
     html = c2.espace(cle_phys, "informations")
     verifier("corrections enregistrées", "Lot 99 Antananarivo" in html and "034 00 000 02" in html)
-    n = sql("inscriptions_temp", "SELECT count(*) FROM temp_corrections")
+    n = sql("scolarite", "SELECT count(*) FROM temp_corrections")
     verifier("corrections journalisées", n == "2", n)
 
     # Mineur : CIN et acte exigés ; correction de la date

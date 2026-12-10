@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.listener;
+package mg.scolarite.inscription.listener;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -8,31 +8,31 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 
-import mg.univ.inscription.config.Schema;
-import mg.univ.inscription.dao.CorrectionDao;
-import mg.univ.inscription.dao.DossierDao;
-import mg.univ.inscription.dao.EspaceDao;
-import mg.univ.inscription.dao.InscritDao;
-import mg.univ.inscription.dao.PieceDao;
-import mg.univ.inscription.dao.AdmisDao;
-import mg.univ.inscription.dao.jdbc.AdmisDaoJdbc;
-import mg.univ.inscription.dao.jdbc.Connexions;
-import mg.univ.inscription.dao.jdbc.CorrectionDaoJdbc;
-import mg.univ.inscription.dao.jdbc.DossierDaoJdbc;
-import mg.univ.inscription.dao.jdbc.EspaceDaoJdbc;
-import mg.univ.inscription.dao.jdbc.InscritDaoJdbc;
-import mg.univ.inscription.dao.jdbc.PieceDaoJdbc;
-import mg.univ.inscription.service.CompletudeService;
-import mg.univ.inscription.service.CompletudeServiceImpl;
-import mg.univ.inscription.service.DossierService;
-import mg.univ.inscription.service.DossierServiceImpl;
-import mg.univ.inscription.service.FiliereService;
-import mg.univ.inscription.service.FiliereServiceImpl;
-import mg.univ.inscription.service.PieceService;
-import mg.univ.inscription.service.PieceServiceImpl;
-import mg.univ.inscription.service.SoumissionService;
-import mg.univ.inscription.service.SoumissionServiceImpl;
-import mg.univ.inscription.web.Services;
+import mg.scolarite.inscription.config.Schema;
+import mg.scolarite.inscription.dao.CorrectionDao;
+import mg.scolarite.inscription.dao.DossierDao;
+import mg.scolarite.inscription.dao.EspaceDao;
+import mg.scolarite.inscription.dao.InscritDao;
+import mg.scolarite.inscription.dao.PieceDao;
+import mg.scolarite.inscription.dao.AdmisDao;
+import mg.scolarite.inscription.dao.jdbc.AdmisDaoJdbc;
+import mg.scolarite.inscription.dao.jdbc.Connexions;
+import mg.scolarite.inscription.dao.jdbc.CorrectionDaoJdbc;
+import mg.scolarite.inscription.dao.jdbc.DossierDaoJdbc;
+import mg.scolarite.inscription.dao.jdbc.EspaceDaoJdbc;
+import mg.scolarite.inscription.dao.jdbc.InscritDaoJdbc;
+import mg.scolarite.inscription.dao.jdbc.PieceDaoJdbc;
+import mg.scolarite.inscription.service.CompletudeService;
+import mg.scolarite.inscription.service.CompletudeServiceImpl;
+import mg.scolarite.inscription.service.DossierService;
+import mg.scolarite.inscription.service.DossierServiceImpl;
+import mg.scolarite.inscription.service.FiliereService;
+import mg.scolarite.inscription.service.FiliereServiceImpl;
+import mg.scolarite.inscription.service.PieceService;
+import mg.scolarite.inscription.service.PieceServiceImpl;
+import mg.scolarite.inscription.service.SoumissionService;
+import mg.scolarite.inscription.service.SoumissionServiceImpl;
+import mg.scolarite.inscription.service.Services;
 
 @WebListener
 public class InitialisationListener implements ServletContextListener {

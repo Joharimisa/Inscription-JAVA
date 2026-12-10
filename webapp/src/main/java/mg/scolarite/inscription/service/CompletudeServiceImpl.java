@@ -1,13 +1,13 @@
-package mg.univ.inscription.service;
+package mg.scolarite.inscription.service;
 
 import java.util.List;
 
-import mg.univ.inscription.config.ReglesMetier;
-import mg.univ.inscription.modele.Champ;
-import mg.univ.inscription.modele.Dossier;
-import mg.univ.inscription.modele.Etat;
-import mg.univ.inscription.modele.PieceVue;
-import mg.univ.inscription.util.Validateurs;
+import mg.scolarite.inscription.config.ReglesMetier;
+import mg.scolarite.inscription.modele.Champ;
+import mg.scolarite.inscription.modele.Dossier;
+import mg.scolarite.inscription.modele.Etat;
+import mg.scolarite.inscription.modele.PieceVue;
+import mg.scolarite.inscription.util.Validateurs;
 
 public class CompletudeServiceImpl implements CompletudeService {
     @Override

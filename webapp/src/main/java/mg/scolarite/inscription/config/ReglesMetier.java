@@ -1,12 +1,12 @@
-package mg.univ.inscription.config;
+package mg.scolarite.inscription.config;
 
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import mg.univ.inscription.modele.Champ;
-import mg.univ.inscription.modele.PieceDef;
+import mg.scolarite.inscription.modele.Champ;
+import mg.scolarite.inscription.modele.PieceDef;
 
 public final class ReglesMetier {
     private ReglesMetier() {}

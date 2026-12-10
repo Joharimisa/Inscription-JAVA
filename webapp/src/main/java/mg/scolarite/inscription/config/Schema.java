@@ -1,4 +1,4 @@
-package mg.univ.inscription.config;
+package mg.scolarite.inscription.config;
 
 import java.util.Arrays;
 import java.util.List;

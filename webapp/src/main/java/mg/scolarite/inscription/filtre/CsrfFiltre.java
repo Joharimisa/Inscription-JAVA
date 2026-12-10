@@ -1,4 +1,4 @@
-package mg.univ.inscription.web.filtre;
+package mg.scolarite.inscription.filtre;
 
 import java.io.IOException;
 
@@ -11,10 +11,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import mg.univ.inscription.config.Constantes;
-import mg.univ.inscription.config.Messages;
-import mg.univ.inscription.util.Jetons;
-import mg.univ.inscription.web.Flash;
+import mg.scolarite.inscription.config.Constantes;
+import mg.scolarite.inscription.config.Messages;
+import mg.scolarite.inscription.util.Jetons;
+import mg.scolarite.inscription.util.Flash;
 
 public class CsrfFiltre implements Filter {
     @Override
